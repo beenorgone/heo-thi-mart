@@ -1,0 +1,93 @@
+/* Đổi màu cả trang ở đây */
+:root {
+  --hong: #ffb3c1;
+  --hong-nhat: #ffe9ed;
+  --muc: #3a1020;
+  --muc-nhat: #7a5160;
+  --la: #0b6b3f;
+  --la-dam: #084f2f;
+  --vien: #ecd3d9;
+  --nen: #fff;
+  --bo: 16px;
+  --le: clamp(16px, 5vw, 72px);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; font: 400 16px/1.55 "Be Vietnam Pro", system-ui, sans-serif; color: var(--muc); background: var(--nen); }
+h1, h2, .logo { font-family: "Baloo 2", "Be Vietnam Pro", system-ui, sans-serif; font-weight: 800; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.75rem; }
+p { margin: 0; }
+img { max-width: 100%; display: block; }
+a { color: var(--la); }
+:focus-visible { outline: 3px solid var(--la); outline-offset: 2px; }
+
+.canh-bao { background: #fff3c4; padding: 10px var(--le); font-size: .9rem; }
+.nut { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--vien); border-radius: 22px; background: #fff; color: var(--muc); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; transition: background .15s; }
+.nut:hover { background: var(--hong-nhat); }
+.nut-chinh { background: var(--la); border-color: var(--la); color: #fff; }
+.nut-chinh:hover { background: var(--la-dam); }
+.nut:disabled { background: #f1eaec; border-color: #f1eaec; color: var(--muc-nhat); cursor: not-allowed; }
+.nut-to { min-height: 52px; padding: 0 28px; border-radius: 26px; font-weight: 700; }
+
+.dau-trang { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px var(--le); background: var(--hong); }
+.logo { display: flex; align-items: center; gap: 8px; font-size: 1.4rem; color: var(--muc); text-decoration: none; }
+.dem { font-variant-numeric: tabular-nums; }
+
+.mo-dau { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 32px; padding: 32px var(--le) 48px; background: var(--hong); }
+.mo-dau h1 { font-size: clamp(2.8rem, 7.5vw, 6rem); line-height: 1; letter-spacing: -.02em; }
+.mo-dau p { max-width: 44ch; margin: 20px 0 28px; font-size: 1.1rem; }
+.mo-dau > img { justify-self: center; width: min(100%, 360px); height: auto; }
+
+.hang { padding: 48px var(--le); }
+.thanh-loc { display: grid; grid-template-columns: 1fr minmax(220px, 320px); gap: 16px; align-items: center; margin-bottom: 24px; }
+.loc { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.loc .nut[aria-pressed=true] { background: var(--muc); border-color: var(--muc); color: #fff; }
+input, select, textarea { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid #a98591; border-radius: 10px; font: inherit; color: inherit; background: #fff; }
+.luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 32px 20px; }
+.mon { display: flex; flex-direction: column; }
+.mon-anh { aspect-ratio: 1; border-radius: var(--bo); background: var(--hong-nhat); overflow: hidden; margin-bottom: 12px; }
+.mon-anh img { width: 100%; height: 100%; object-fit: cover; }
+.mon.het .mon-anh { opacity: .5; }
+.mon h3 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.mon-mo-ta { color: var(--muc-nhat); font-size: .92rem; margin-bottom: 10px; }
+.mon-gia { margin-top: auto; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+.mon-gia b { font-size: 1.15rem; }
+.mon-gia s, .mon-gia span { color: var(--muc-nhat); font-size: .9rem; }
+.so-luong { display: flex; align-items: center; justify-content: space-between; min-height: 44px; border-radius: 22px; background: var(--hong-nhat); font-weight: 700; font-variant-numeric: tabular-nums; }
+.so-luong button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--la); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.trong { grid-column: 1 / -1; padding: 24px 0; color: var(--muc-nhat); }
+
+.thong-tin { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 32px; padding: 48px var(--le); background: var(--hong-nhat); }
+.thong-tin h2 { font-size: 1.35rem; margin-bottom: 8px; }
+footer { padding: 24px var(--le) 96px; color: var(--muc-nhat); }
+
+.thanh-gio { display: none; }
+dialog { width: min(460px, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 20px; border: 0; color: inherit; background: #fff; overflow-y: auto; }
+dialog::backdrop { background: rgb(58 16 32 / .5); }
+.gio-dau { display: flex; justify-content: space-between; align-items: center; }
+.buoc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 16px 0 20px; padding: 0; list-style: none; font-size: .9rem; color: var(--muc-nhat); }
+.buoc li { padding-top: 8px; border-top: 4px solid var(--vien); }
+.buoc li.qua { border-color: var(--la); }
+.buoc li[aria-current] { border-color: var(--la); color: var(--muc); font-weight: 700; }
+dialog section, form { display: grid; gap: 14px; }
+form label { display: grid; gap: 4px; font-weight: 500; }
+form [aria-invalid=true] { border: 2px solid #b3261e; }
+.loi { color: #b3261e; }
+.dong-gio { display: grid; grid-template-columns: 1fr 132px; gap: 4px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--vien); }
+.dong-gio small { color: var(--muc-nhat); }
+.dong-tien { display: flex; justify-content: space-between; padding: 3px 0; font-variant-numeric: tabular-nums; }
+.dong-tien.tong { font-size: 1.2rem; font-weight: 700; }
+.goi-y { color: var(--la); font-weight: 500; }
+.hai-nut { display: flex; flex-wrap: wrap; gap: 10px; }
+.hai-nut .nut-to { flex: 1; }
+#noi-dung { font-size: .92rem; background: var(--hong-nhat); border-color: transparent; }
+
+@media (max-width: 700px) {
+  .mo-dau { grid-template-columns: 1fr; gap: 12px; padding-top: 20px; padding-bottom: 24px; }
+  .mo-dau > img { width: 190px; }
+  .thanh-loc { grid-template-columns: 1fr; }
+  .luoi { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .thanh-gio { position: fixed; inset: auto 12px 12px; z-index: 2; display: flex; justify-content: space-between; align-items: center; min-height: 54px; padding: 0 20px; border: 0; border-radius: 27px; background: var(--la); color: #fff; font: inherit; cursor: pointer; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nut { transition: none; } }

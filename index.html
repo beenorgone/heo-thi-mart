@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heo Thì Mart | Thực phẩm cho bữa cơm nhà</title>
+  <meta name="description" content="Thịt cá, rau củ và đồ khô cho bữa cơm nhà. Chọn món trên web, gửi đơn qua Zalo.">
+  <meta name="theme-color" content="#ffb3c1">
+  <link rel="icon" href="images/heo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- data-shop="..." tự lấy chữ từ config.js. Các chữ khác sửa thẳng ở đây. -->
+  <p id="canh-bao" class="canh-bao" hidden></p>
+
+  <header class="dau-trang">
+    <a class="logo" href="#top"><img src="images/heo.svg" alt="" width="40" height="40"><span data-shop="ten">Heo Thì Mart</span></a>
+    <button class="nut nut-chinh mo-gio" type="button">Giỏ hàng <span class="dem">0</span></button>
+  </header>
+
+  <main id="top">
+    <section class="mo-dau">
+      <div>
+        <h1>Healthy đọc là heo&nbsp;thì.</h1>
+        <p>Thịt cá, rau củ và đồ khô cho bữa cơm nhà. Chọn món, gửi đơn qua Zalo, shop nhắn lại để xác nhận.</p>
+        <a class="nut nut-chinh nut-to" href="#hang">Chọn món</a>
+      </div>
+      <img src="images/heo.svg" alt="Chú heo ngậm nhánh rau" width="360" height="360">
+    </section>
+
+    <section id="hang" class="hang">
+      <div class="thanh-loc">
+        <h2>Hôm nay ăn gì?</h2>
+        <input id="tim" type="search" placeholder="Tìm món, ví dụ: ca rot" aria-label="Tìm món">
+        <div id="loc" class="loc" role="group" aria-label="Lọc theo nhóm hàng"></div>
+      </div>
+      <div id="luoi" class="luoi" aria-live="polite"></div>
+      <noscript>Trang cần bật JavaScript để hiện sản phẩm.</noscript>
+    </section>
+
+    <!-- Khối thông tin: sửa hoặc xóa thoải mái -->
+    <section class="thong-tin">
+      <div>
+        <h2>Giao hàng</h2>
+        <p id="cau-ship"></p>
+      </div>
+      <div>
+        <h2>Đặt hàng</h2>
+        <p>Đơn chỉ được chốt sau khi shop nhắn lại xác nhận món, giá và giờ giao.</p>
+      </div>
+      <div id="lien-he">
+        <h2>Liên hệ</h2>
+        <p data-row="dienThoai">Điện thoại: <a data-tel data-shop="dienThoai"></a></p>
+        <p data-row="diaChi">Địa chỉ: <span data-shop="diaChi"></span></p>
+        <p data-row="gioMoCua">Mở cửa: <span data-shop="gioMoCua"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer><span data-shop="ten">Heo Thì Mart</span></footer>
+
+  <button class="thanh-gio mo-gio" type="button" hidden><span><b class="dem">0</b> món</span><span>Xem giỏ, <b id="tong-nhanh"></b></span></button>
+
+  <dialog id="gio" aria-labelledby="tieu-de-gio">
+    <div class="gio-dau">
+      <h2 id="tieu-de-gio">Đơn của bạn</h2>
+      <button id="dong" class="nut" type="button">Đóng</button>
+    </div>
+    <ol class="buoc"><li>Giỏ hàng</li><li>Giao hàng</li><li>Gửi đơn</li></ol>
+
+    <section data-buoc="0">
+      <div id="ds-gio"></div>
+      <div id="tam-tinh"></div>
+      <button id="toi-giao" class="nut nut-chinh nut-to" type="button">Nhập nơi giao</button>
+    </section>
+
+    <form data-buoc="1" id="form" novalidate hidden>
+      <label>Tên người nhận<input name="ten" autocomplete="name" maxlength="60" required></label>
+      <label>Số điện thoại<input name="sdt" type="tel" autocomplete="tel" maxlength="16" required></label>
+      <label>Địa chỉ giao<input name="diachi" autocomplete="street-address" maxlength="200" required></label>
+      <label>Giờ giao<select name="gio"></select></label>
+      <label>Thanh toán<select name="tt"></select></label>
+      <label>Ghi chú (không bắt buộc)<textarea name="ghichu" rows="2" maxlength="300"></textarea></label>
+      <p id="loi" class="loi" role="alert"></p>
+      <div class="hai-nut">
+        <button class="nut" type="button" data-ve="0">Sửa giỏ</button>
+        <button class="nut nut-chinh nut-to" type="submit">Xem lại đơn</button>
+      </div>
+    </form>
+
+    <section data-buoc="2" hidden>
+      <p id="huong-dan"></p>
+      <textarea id="noi-dung" rows="13" readonly aria-label="Nội dung đơn hàng"></textarea>
+      <a id="gui-zalo" class="nut nut-chinh nut-to" target="_blank" rel="noopener">Sao chép đơn và mở Zalo</a>
+      <button id="chep" class="nut nut-to" type="button">Sao chép đơn</button>
+      <p id="da-chep" role="status"></p>
+      <div class="hai-nut">
+        <button class="nut" type="button" data-ve="1">Sửa thông tin</button>
+        <button id="xong" class="nut" type="button">Tôi đã gửi, làm trống giỏ</button>
+      </div>
+    </section>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
